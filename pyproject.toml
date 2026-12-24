@@ -1,0 +1,13 @@
+[project]
+name = "fireai-tax"
+version = "0.1.0"
+description = "Fire AI take-home: salaried Indian income-tax engine"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["project_a/tests", "project_b/tests"]

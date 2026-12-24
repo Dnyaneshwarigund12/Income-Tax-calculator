@@ -1,0 +1,30 @@
+{
+  "hand_coded": {
+    "cases": 489,
+    "rupee_exact_mismatches": 0,
+    "latency_ms_p50": 0.126,
+    "latency_ms_p95": 0.4,
+    "deterministic_repeats": 10,
+    "cost_per_1000_inr": 0,
+    "audit": "yes"
+  },
+  "parser_rules": {
+    "cases": 50,
+    "action_mismatches": 0,
+    "tax_returned_on_non_compute": 0
+  },
+  "llm_query": {
+    "status": "not_run",
+    "reason": "GEMINI_API_KEY is not set on this machine.",
+    "cost_per_1000": null
+  },
+  "llm_compile": {
+    "status": "not_run",
+    "reason": "GEMINI_API_KEY is not set on this machine.",
+    "cost_per_1000": null
+  },
+  "fy2025_26": {
+    "pack": "project_a/rules/fy2025_26.yaml",
+    "engine_change": "year pack only; compute.py unchanged"
+  }
+}

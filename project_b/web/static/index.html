@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>311 Data Quality Checker</title>
+  <style>
+    :root { --ink:#1c1915; --muted:#5e584e; --paper:#f6f1e7; --card:#fffdf8; --line:#e2d8c8; --accent:#0f6b5c; --accent-soft:#e5f3ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "Segoe UI", sans-serif; }
+    main { width: min(980px, calc(100% - 32px)); margin: 32px auto 64px; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    h2 { margin: 0 0 14px; font-size: 1.15rem; }
+    h3 { margin: 0 0 8px; font-size: 1rem; }
+    p.lead { color: var(--muted); margin: 0 0 18px; max-width: 40rem; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 16px; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    button.card, .request, .chip, .pager button, #find, #lookup {
+      font: inherit;
+      cursor: pointer;
+    }
+    button.card {
+      text-align: left;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      color: inherit;
+    }
+    button.card span { color: var(--muted); }
+    button.card strong { display: block; font-size: 1.6rem; margin-top: 6px; }
+    button.card em { display: block; margin-top: 8px; font-style: normal; color: var(--accent); font-size: 0.9rem; }
+    button.card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .hint { color: var(--muted); font-size: 0.92rem; margin: 14px 0 0; }
+    .status { font-weight: 700; }
+    .lookup, .toolbar, .pager, .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input {
+      flex: 1;
+      min-width: 180px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      background: white;
+    }
+    #find, #lookup, .pager button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: white;
+    }
+    .pager button:disabled { opacity: 0.45; cursor: default; }
+    .chip {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--ink);
+    }
+    .chip.selected { background: var(--accent); border-color: var(--accent); color: white; }
+    .request {
+      width: 100%;
+      text-align: left;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      color: inherit;
+      margin-top: 8px;
+    }
+    .request.selected { border-color: var(--accent); }
+    .request strong { display: block; }
+    .request span { color: var(--muted); font-size: 0.92rem; }
+    #detail { margin-top: 14px; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    dl { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; margin: 0; }
+    dt { color: var(--muted); }
+    dd { margin: 0; }
+    @media (max-width: 720px) {
+      h1 { font-size: 1.6rem; }
+      .cards { grid-template-columns: 1fr; }
+      dl { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>311 Data Quality Checker</h1>
+    <p class="lead" id="lead">Checking the NYC 311 service requests...</p>
+    <section class="panel">
+      <h2>Find a request</h2>
+      <form class="lookup" id="lookup-form">
+        <input id="request-number" inputmode="numeric" placeholder="Request number, for example 71560577" aria-label="Request number">
+        <button id="lookup" type="submit">Open</button>
+      </form>
+      <p class="hint" id="lookup-message" hidden></p>
+    </section>
+    <section class="panel">
+      <h2>Problems found</h2>
+      <p class="hint" style="margin-top:0">Choose a problem to see the matching requests.</p>
+      <div class="cards" id="problems"></div>
+      <p class="hint" id="note" hidden></p>
+    </section>
+    <section class="panel" id="browser" hidden>
+      <h2 id="browser-title">Requests</h2>
+      <div class="toolbar">
+        <input id="search" placeholder="Search request, agency, address, or ZIP" aria-label="Search matching requests">
+      </div>
+      <div class="chips" id="agencies"></div>
+      <p class="hint" id="browser-status"></p>
+      <div id="list"></div>
+      <div class="pager">
+        <button type="button" id="prev">Previous</button>
+        <button type="button" id="next">Next</button>
+      </div>
+    </section>
+    <section class="panel" id="detail" hidden></section>
+    <section class="panel">
+      <div class="status" id="result">The test result will appear here.</div>
+    </section>
+  </main>
+  <script>
+    const state = { kind: "", query: "", agency: "", offset: 0, limit: 8, total: 0 };
+
+    fetch("/api/metrics").then(async (response) => {
+      const data = await response.json();
+      if (!response.ok) {
+        document.getElementById("lead").textContent = data.error || "No check result is available yet.";
+        return;
+      }
+      const profile = data.profile;
+      document.getElementById("lead").textContent =
+        `${profile.rows.toLocaleString("en-IN")} NYC 311 service requests were checked.`;
+      const problems = [
+        ["closed_before_created", "Closed before it was created", profile.closed_before_created],
+        ["zip_borough_mismatch", "ZIP does not match the borough", profile.zip_borough_mismatch],
+        ["missing_location", "Location is missing", profile.coordinates_unparsed_or_missing],
+        ["phone_pattern", "Possible phone number in the text", profile.phone_pattern_rows],
+        ["email_pattern", "Email address in the text", profile.email_pattern_rows],
+      ].filter(([, , count]) => Number(count) > 0);
+      document.getElementById("problems").innerHTML = problems.length
+        ? problems.map(([kind, label, count]) =>
+            `<button class="card" type="button" data-kind="${kind}"><span>${label}</span><strong>${Number(count).toLocaleString("en-IN")}</strong><em>View requests</em></button>`).join("")
+        : `<div class="card"><span>No problems found</span><strong>0</strong></div>`;
+      document.querySelectorAll("button.card").forEach((button) => {
+        button.addEventListener("click", () => openKind(button.dataset.kind));
+      });
+      const caught = Object.values(data.hybrid.caught || {}).filter(Boolean).length;
+      document.getElementById("result").textContent =
+        `The checker found ${caught} of 12 problem types in the test.`;
+    }).catch(() => {
+      document.getElementById("lead").textContent = "The checker is not running.";
+    });
+
+    document.getElementById("lookup-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const key = document.getElementById("request-number").value.trim();
+      const message = document.getElementById("lookup-message");
+      if (!key) {
+        message.hidden = false;
+        message.textContent = "Enter a request number.";
+        return;
+      }
+      message.hidden = true;
+      await showRequest(key, true);
+    });
+
+    let searchTimer = 0;
+    document.getElementById("search").addEventListener("input", (event) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.query = event.target.value.trim();
+        state.offset = 0;
+        loadIssues();
+      }, 200);
+    });
+    document.getElementById("prev").addEventListener("click", () => {
+      state.offset = Math.max(0, state.offset - state.limit);
+      loadIssues();
+    });
+    document.getElementById("next").addEventListener("click", () => {
+      state.offset += state.limit;
+      loadIssues();
+    });
+
+    function openKind(kind) {
+      state.kind = kind;
+      state.query = "";
+      state.agency = "";
+      state.offset = 0;
+      document.getElementById("search").value = "";
+      document.querySelectorAll("button.card").forEach((button) => {
+        button.classList.toggle("selected", button.dataset.kind === kind);
+      });
+      const note = document.getElementById("note");
+      note.hidden = kind !== "phone_pattern";
+      note.textContent = "Phone-number matches can include ticket numbers. They are a screening count.";
+      document.getElementById("browser").hidden = false;
+      loadIssues();
+    }
+
+    async function loadIssues() {
+      const status = document.getElementById("browser-status");
+      status.textContent = "Loading requests...";
+      const params = new URLSearchParams({
+        kind: state.kind,
+        q: state.query,
+        agency: state.agency,
+        offset: String(state.offset),
+        limit: String(state.limit),
+      });
+      try {
+        const response = await fetch(`/api/issues?${params}`);
+        const data = await response.json();
+        if (!response.ok) {
+          status.textContent = data.error || "Could not load those requests.";
+          return;
+        }
+        state.total = data.total;
+        document.getElementById("browser-title").textContent = data.title;
+        renderAgencies(data.agencies);
+        renderList(data);
+      } catch (error) {
+        status.textContent = "The checker is not running.";
+      }
+    }
+
+    function renderAgencies(agencies) {
+      const box = document.getElementById("agencies");
+      const allCount = agencies.reduce((sum, item) => sum + item.count, 0);
+      const chips = [{ name: "", count: allCount, label: "All" }].concat(
+        agencies.map((item) => ({ name: item.name, count: item.count, label: item.name }))
+      );
+      box.innerHTML = chips.map((item) =>
+        `<button class="chip ${item.name === state.agency ? "selected" : ""}" type="button" data-agency="${escapeHtml(item.name)}">${escapeHtml(item.label)} ${Number(item.count).toLocaleString("en-IN")}</button>`
+      ).join("");
+      box.querySelectorAll(".chip").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.agency = button.dataset.agency;
+          state.offset = 0;
+          loadIssues();
+        });
+      });
+    }
+
+    function renderList(data) {
+      const start = data.total ? data.offset + 1 : 0;
+      const end = Math.min(data.offset + data.items.length, data.total);
+      document.getElementById("browser-status").textContent =
+        data.total ? `Showing ${start}–${end} of ${data.total.toLocaleString("en-IN")}` : "No matching requests.";
+      document.getElementById("list").innerHTML = data.items.map((item) => `
+        <button class="request" type="button" data-key="${escapeHtml(item.unique_key)}">
+          <strong>${escapeHtml(item.unique_key)} · ${escapeHtml(item.agency)}</strong>
+          <span>${escapeHtml(item.complaint_type)} · ${escapeHtml(item.borough || "No borough")} ${escapeHtml(item.incident_zip || "")}</span>
+          <span>${escapeHtml(item.why)}</span>
+        </button>`).join("");
+      document.querySelectorAll(".request").forEach((button) => {
+        button.addEventListener("click", () => showRequest(button.dataset.key, false));
+      });
+      document.getElementById("prev").disabled = data.offset <= 0;
+      document.getElementById("next").disabled = data.offset + data.items.length >= data.total;
+    }
+
+    async function showRequest(key, fromLookup) {
+      const detail = document.getElementById("detail");
+      const message = document.getElementById("lookup-message");
+      detail.hidden = false;
+      detail.innerHTML = `<div class="status">Opening request ${escapeHtml(key)}...</div>`;
+      try {
+        const response = await fetch(`/api/requests/${encodeURIComponent(key)}`);
+        const data = await response.json();
+        if (!response.ok) {
+          detail.hidden = true;
+          if (fromLookup) {
+            message.hidden = false;
+            message.textContent = data.error || "Could not open that request.";
+          }
+          return;
+        }
+        message.hidden = true;
+        document.querySelectorAll(".request").forEach((button) => {
+          button.classList.toggle("selected", button.dataset.key === key);
+        });
+        const problems = data.problems.length
+          ? data.problems.map((item) => `<p>${escapeHtml(item.title)}. ${escapeHtml(item.why)}</p>`).join("")
+          : "<p>No quality problem was recorded for this request.</p>";
+        detail.innerHTML = `
+          <h3>Request ${escapeHtml(data.unique_key)}</h3>
+          ${problems}
+          <dl>
+            ${field("Created", data.created_date)}
+            ${field("Closed", data.closed_date)}
+            ${field("Agency", data.agency)}
+            ${field("Complaint", data.complaint_type)}
+            ${field("Detail", data.descriptor)}
+            ${field("Status", data.status)}
+            ${field("Address", data.incident_address)}
+            ${field("ZIP", data.incident_zip)}
+            ${field("Borough", data.borough)}
+            ${field("Location", locationText(data))}
+            ${field("Resolution", data.resolution_description)}
+          </dl>`;
+        detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (error) {
+        detail.hidden = true;
+        if (fromLookup) {
+          message.hidden = false;
+          message.textContent = "The checker is not running.";
+        }
+      }
+    }
+
+    function field(label, value) {
+      return `<dt>${label}</dt><dd>${escapeHtml(value || "Not recorded")}</dd>`;
+    }
+
+    function locationText(data) {
+      if (!data.latitude || !data.longitude) return "Missing";
+      return `${data.latitude}, ${data.longitude}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+  </script>
+</body>
+</html>

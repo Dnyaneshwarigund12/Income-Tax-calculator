@@ -1,0 +1,19 @@
+FY 2024-25 salaried tax rules used by Project A.
+
+Old regime, age below 60: nil to 250000; 5% to 500000; 20% to 1000000; 30% above.
+Old regime, age 60 to 79: nil to 300000; 5% to 500000; 20% to 1000000; 30% above.
+Old regime, age 80 or above: nil to 500000; 20% to 1000000; 30% above.
+New regime: nil to 300000; 5% to 700000; 10% to 1000000; 15% to 1200000; 20% to 1500000; 30% above.
+
+Standard deduction: old 50000, new 75000.
+HRA exemption, old regime only: least of HRA received, rent minus 10% of salary, and 50% of salary in Delhi, Mumbai, Kolkata or Chennai, otherwise 40%.
+Old regime deductions: 80C up to 150000; 80CCD(1B) up to 50000; 80D 25000 or 50000 for senior self/family and separately for parents; self-occupied home-loan interest up to 200000.
+New regime does not allow HRA, 80C, 80CCD(1B), 80D or self-occupied home-loan interest.
+
+Section 87A, resident only, applied before cess.
+Old: if total income is at most 500000, rebate is the tax or 12500, whichever is lower.
+New: if total income is at most 700000, rebate is the tax or 25000, whichever is lower. If income exceeds 700000 and tax exceeds income minus 700000, reduce tax to that excess.
+
+Surcharge after rebate: above 5000000 10%; above 10000000 15%; above 20000000 25%; above 50000000 37% in the old regime and 25% in the new regime. Marginal relief applies at each threshold.
+Health and education cess is 4% of tax after rebate plus surcharge.
+Round total income and tax payable to the nearest 10 rupees.

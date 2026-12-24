@@ -4,11 +4,14 @@ Salaried Indian income-tax engine. Tax numbers come from year-pack rules and a d
 
 ## Run
 
+One command reproduces the reported numbers:
+
 ```powershell
 $env:PYTHONPATH = "D:\FireAI"
-python -m pytest project_a/tests -q
-python -m project_a.eval.measure_day2
+python reproduce.py
 ```
+
+That command runs the tests, measures Project A, measures Project B with the sampled LLM review, and writes `RESULTS_A.md`, `RESULTS_B.md`, `DECISION_MATRIX.md`, and `AI_USAGE.md`.
 
 Compute one structured case:
 
@@ -66,9 +69,10 @@ The data-quality page is http://127.0.0.1:8766 after `python -m project_b.web`.
 
 This writes `project_b/eval/metrics.json` and `RESULTS_B.md`.
 
-## Not in this slice
+## Results
 
-- RESULTS_A.md measurement write-up
-- DECISION_MATRIX.md
-- AI_USAGE.md
+- `RESULTS_A.md`
+- `RESULTS_B.md`
+- `DECISION_MATRIX.md`
+- `AI_USAGE.md`
 

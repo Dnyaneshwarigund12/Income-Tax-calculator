@@ -1,0 +1,81 @@
+tax_year: "2024-25"
+assessment_year: "2025-26"
+source_note: "Finance (No. 2) Act 2024, CBDT Circular 3/2025, Rule 2A, sections 288A and 288B"
+
+standard_deduction:
+  old: 50000
+  new: 75000
+
+hra:
+  metro_cities:
+    - delhi
+    - new delhi
+    - mumbai
+    - bombay
+    - kolkata
+    - calcutta
+    - chennai
+    - madras
+  metro_rate: 0.50
+  non_metro_rate: 0.40
+  rent_salary_fraction: 0.10
+
+caps:
+  section_80c: 150000
+  section_80ccd_1b: 50000
+  section_80d_self: 25000
+  section_80d_self_senior: 50000
+  section_80d_parents: 25000
+  section_80d_parents_senior: 50000
+  section_80d_preventive: 5000
+  home_loan_interest_purchase: 200000
+  home_loan_interest_repair: 30000
+
+cess_rate: 0.04
+
+rebate:
+  old:
+    residents_only: true
+    income_limit: 500000
+    max_rebate: 12500
+    marginal_relief: false
+  new:
+    residents_only: true
+    income_limit: 700000
+    max_rebate: 25000
+    marginal_relief: true
+
+old_slabs:
+  below_60:
+    - {upto: 250000, rate: 0.00}
+    - {upto: 500000, rate: 0.05}
+    - {upto: 1000000, rate: 0.20}
+    - {upto: null, rate: 0.30}
+  senior_60_to_79:
+    - {upto: 300000, rate: 0.00}
+    - {upto: 500000, rate: 0.05}
+    - {upto: 1000000, rate: 0.20}
+    - {upto: null, rate: 0.30}
+  super_senior_80:
+    - {upto: 500000, rate: 0.00}
+    - {upto: 1000000, rate: 0.20}
+    - {upto: null, rate: 0.30}
+
+new_slabs:
+  - {upto: 300000, rate: 0.00}
+  - {upto: 700000, rate: 0.05}
+  - {upto: 1000000, rate: 0.10}
+  - {upto: 1200000, rate: 0.15}
+  - {upto: 1500000, rate: 0.20}
+  - {upto: null, rate: 0.30}
+
+surcharge:
+  old:
+    - {above: 5000000, upto: 10000000, rate: 0.10}
+    - {above: 10000000, upto: 20000000, rate: 0.15}
+    - {above: 20000000, upto: 50000000, rate: 0.25}
+    - {above: 50000000, upto: null, rate: 0.37}
+  new:
+    - {above: 5000000, upto: 10000000, rate: 0.10}
+    - {above: 10000000, upto: 20000000, rate: 0.15}
+    - {above: 20000000, upto: null, rate: 0.25}

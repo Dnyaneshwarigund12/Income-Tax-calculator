@@ -1,0 +1,167 @@
+{
+  "compiled": {
+    "tax_year": "2024-25",
+    "assessment_year": "2025-26",
+    "standard_deduction": {
+      "old": 50000,
+      "new": 75000
+    },
+    "hra": {
+      "old_regime_only": true,
+      "metro_percentage": 50,
+      "non_metro_percentage": 40,
+      "rent_threshold_percentage": 10
+    },
+    "caps": {
+      "old_regime": {
+        "section_80c": 150000,
+        "section_80ccd_1b": 50000,
+        "section_80d_regular": 25000,
+        "section_80d_senior": 50000,
+        "self_occupied_home_loan_interest": 200000
+      },
+      "new_regime": {
+        "section_80c": 0,
+        "section_80ccd_1b": 0,
+        "section_80d_regular": 0,
+        "section_80d_senior": 0,
+        "self_occupied_home_loan_interest": 0
+      }
+    },
+    "cess_rate": 0.04,
+    "rebate": {
+      "old": {
+        "income_limit": 500000,
+        "max_rebate": 12500
+      },
+      "new": {
+        "income_limit": 700000,
+        "max_rebate": 25000,
+        "marginal_relief_threshold": 700000
+      }
+    },
+    "old_slabs": {
+      "below_60": [
+        {
+          "min": 0,
+          "max": 250000,
+          "rate": 0
+        },
+        {
+          "min": 250000,
+          "max": 500000,
+          "rate": 0.05
+        },
+        {
+          "min": 500000,
+          "max": 1000000,
+          "rate": 0.2
+        },
+        {
+          "min": 1000000,
+          "max": null,
+          "rate": 0.3
+        }
+      ],
+      "age_60_to_79": [
+        {
+          "min": 0,
+          "max": 300000,
+          "rate": 0
+        },
+        {
+          "min": 300000,
+          "max": 500000,
+          "rate": 0.05
+        },
+        {
+          "min": 500000,
+          "max": 1000000,
+          "rate": 0.2
+        },
+        {
+          "min": 1000000,
+          "max": null,
+          "rate": 0.3
+        }
+      ],
+      "age_80_and_above": [
+        {
+          "min": 0,
+          "max": 500000,
+          "rate": 0
+        },
+        {
+          "min": 500000,
+          "max": 1000000,
+          "rate": 0.2
+        },
+        {
+          "min": 1000000,
+          "max": null,
+          "rate": 0.3
+        }
+      ]
+    },
+    "new_slabs": [
+      {
+        "min": 0,
+        "max": 300000,
+        "rate": 0
+      },
+      {
+        "min": 300000,
+        "max": 700000,
+        "rate": 0.05
+      },
+      {
+        "min": 700000,
+        "max": 1000000,
+        "rate": 0.1
+      },
+      {
+        "min": 1000000,
+        "max": 1200000,
+        "rate": 0.15
+      },
+      {
+        "min": 1200000,
+        "max": 1500000,
+        "rate": 0.2
+      },
+      {
+        "min": 1500000,
+        "max": null,
+        "rate": 0.3
+      }
+    ],
+    "surcharge": {
+      "thresholds": [
+        {
+          "threshold": 5000000,
+          "rate": 0.1
+        },
+        {
+          "threshold": 10000000,
+          "rate": 0.15
+        },
+        {
+          "threshold": 20000000,
+          "rate": 0.25
+        },
+        {
+          "threshold": 50000000,
+          "old_rate": 0.37,
+          "new_rate": 0.25
+        }
+      ]
+    }
+  },
+  "llm": {
+    "text": "{\n  \"tax_year\": \"2024-25\",\n  \"assessment_year\": \"2025-26\",\n  \"standard_deduction\": {\n    \"old\": 50000,\n    \"new\": 75000\n  },\n  \"hra\": {\n    \"old_regime_only\": true,\n    \"metro_percentage\": 50,\n    \"non_metro_percentage\": 40,\n    \"rent_threshold_percentage\": 10\n  },\n  \"caps\": {\n    \"old_regime\": {\n      \"section_80c\": 150000,\n      \"section_80ccd_1b\": 50000,\n      \"section_80d_regular\": 25000,\n      \"section_80d_senior\": 50000,\n      \"self_occupied_home_loan_interest\": 200000\n    },\n    \"new_regime\": {\n      \"section_80c\": 0,\n      \"section_80ccd_1b\": 0,\n      \"section_80d_regular\": 0,\n      \"section_80d_senior\": 0,\n      \"self_occupied_home_loan_interest\": 0\n    }\n  },\n  \"cess_rate\": 0.04,\n  \"rebate\": {\n    \"old\": {\n      \"income_limit\": 500000,\n      \"max_rebate\": 12500\n    },\n    \"new\": {\n      \"income_limit\": 700000,\n      \"max_rebate\": 25000,\n      \"marginal_relief_threshold\": 700000\n    }\n  },\n  \"old_slabs\": {\n    \"below_60\": [\n      {\n        \"min\": 0,\n        \"max\": 250000,\n        \"rate\": 0\n      },\n      {\n        \"min\": 250000,\n        \"max\": 500000,\n        \"rate\": 0.05\n      },\n      {\n        \"min\": 500000,\n        \"max\": 1000000,\n        \"rate\": 0.20\n      },\n      {\n        \"min\": 1000000,\n        \"max\": null,\n        \"rate\": 0.30\n      }\n    ],\n    \"age_60_to_79\": [\n      {\n        \"min\": 0,\n        \"max\": 300000,\n        \"rate\": 0\n      },\n      {\n        \"min\": 300000,\n        \"max\": 500000,\n        \"rate\": 0.05\n      },\n      {\n        \"min\": 500000,\n        \"max\": 1000000,\n        \"rate\": 0.20\n      },\n      {\n        \"min\": 1000000,\n        \"max\": null,\n        \"rate\": 0.30\n      }\n    ],\n    \"age_80_and_above\": [\n      {\n        \"min\": 0,\n        \"max\": 500000,\n        \"rate\": 0\n      },\n      {\n        \"min\": 500000,\n        \"max\": 1000000,\n        \"rate\": 0.20\n      },\n      {\n        \"min\": 1000000,\n        \"max\": null,\n        \"rate\": 0.30\n      }\n    ]\n  },\n  \"new_slabs\": [\n    {\n      \"min\": 0,\n      \"max\": 300000,\n      \"rate\": 0\n    },\n    {\n      \"min\": 300000,\n      \"max\": 700000,\n      \"rate\": 0.05\n    },\n    {\n      \"min\": 700000,\n      \"max\": 1000000,\n      \"rate\": 0.10\n    },\n    {\n      \"min\": 1000000,\n      \"max\": 1200000,\n      \"rate\": 0.15\n    },\n    {\n      \"min\": 1200000,\n      \"max\": 1500000,\n      \"rate\": 0.20\n    },\n    {\n      \"min\": 1500000,\n      \"max\": null,\n      \"rate\": 0.30\n    }\n  ],\n  \"surcharge\": {\n    \"thresholds\": [\n      {\n        \"threshold\": 5000000,\n        \"rate\": 0.10\n      },\n      {\n        \"threshold\": 10000000,\n        \"rate\": 0.15\n      },\n      {\n        \"threshold\": 20000000,\n        \"rate\": 0.25\n      },\n      {\n        \"threshold\": 50000000,\n        \"old_rate\": 0.37,\n        \"new_rate\": 0.25\n      }\n    ]\n  }\n}",
+    "model": "gemini-3.5-flash-lite",
+    "latency_ms": 6132.21,
+    "prompt_tokens": 702,
+    "output_tokens": 1335
+  }
+}

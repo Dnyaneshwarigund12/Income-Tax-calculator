@@ -1,0 +1,52 @@
+{
+  "source": "https://eportal.incometax.gov.in/iec/foservices/#/TaxCalc/calculator",
+  "checked_on": "2026-12-24",
+  "settings": {
+    "applicable_act": "Income Tax Act 1961",
+    "assessment_year": "2025-26",
+    "taxpayer": "Individual",
+    "calculator": "Basic Calculator",
+    "note": "Taxable income was entered directly. Old-regime allowances and Chapter VI-A deductions were left at zero, so both regimes used the same taxable income."
+  },
+  "observed_calculator_behaviour": [
+    "Displayed tax truncates paise and does not round the final amount to the nearest ten rupees under section 288B.",
+    "New-regime tax just above taxable income of Rs 7,00,000 does not apply the section 87A marginal-relief proviso.",
+    "Surcharge marginal relief is visible just above Rs 50,00,000, and is not visible just above Rs 1 crore, Rs 2 crore, or Rs 5 crore in these readings."
+  ],
+  "engine_policy": "The engine follows the Act, Circular 3/2025, and sections 288A and 288B. Where the calculator differs, the statutory figure is the expected value and the calculator figure is recorded here.",
+  "cases": [
+    {"id": "C01", "resident": true, "age_band": "below_60", "taxable_income": 0, "calculator_old": 0, "calculator_new": 0},
+    {"id": "C02", "resident": true, "age_band": "below_60", "taxable_income": 250000, "calculator_old": 0, "calculator_new": 0},
+    {"id": "C03", "resident": true, "age_band": "below_60", "taxable_income": 250010, "calculator_old": 0, "calculator_new": 0},
+    {"id": "C04", "resident": true, "age_band": "below_60", "taxable_income": 300000, "calculator_old": 0, "calculator_new": 0},
+    {"id": "C05", "resident": true, "age_band": "below_60", "taxable_income": 500000, "calculator_old": 0, "calculator_new": 0},
+    {"id": "C06", "resident": true, "age_band": "below_60", "taxable_income": 500010, "calculator_old": 13002, "calculator_new": 0, "divergence": "section 288B"},
+    {"id": "C07", "resident": true, "age_band": "below_60", "taxable_income": 500100, "calculator_old": 13020, "calculator_new": 0},
+    {"id": "C08", "resident": true, "age_band": "below_60", "taxable_income": 700000, "calculator_old": 54600, "calculator_new": 0},
+    {"id": "C09", "resident": true, "age_band": "below_60", "taxable_income": 700010, "calculator_old": 54602, "calculator_new": 20801, "divergence": "section 288B and section 87A marginal relief"},
+    {"id": "C10", "resident": true, "age_band": "below_60", "taxable_income": 710000, "calculator_old": 56680, "calculator_new": 21840, "divergence": "section 87A marginal relief"},
+    {"id": "C11", "resident": true, "age_band": "below_60", "taxable_income": 750000, "calculator_old": 65000, "calculator_new": 26000},
+    {"id": "C12", "resident": true, "age_band": "below_60", "taxable_income": 1000000, "calculator_old": 117000, "calculator_new": 52000},
+    {"id": "C13", "resident": true, "age_band": "below_60", "taxable_income": 1200000, "calculator_old": 179400, "calculator_new": 83200},
+    {"id": "C14", "resident": true, "age_band": "below_60", "taxable_income": 1500000, "calculator_old": 273000, "calculator_new": 145600},
+    {"id": "C15", "resident": true, "age_band": "below_60", "taxable_income": 1500010, "calculator_old": 273003, "calculator_new": 145603, "divergence": "section 288B"},
+    {"id": "C16", "resident": true, "age_band": "below_60", "taxable_income": 2000000, "calculator_old": 429000, "calculator_new": 301600},
+    {"id": "C17", "resident": true, "age_band": "below_60", "taxable_income": 5000000, "calculator_old": 1365000, "calculator_new": 1237600},
+    {"id": "C18", "resident": true, "age_band": "below_60", "taxable_income": 5000010, "calculator_old": 1365010, "calculator_new": 1237610},
+    {"id": "C19", "resident": true, "age_band": "below_60", "taxable_income": 5100000, "calculator_old": 1469000, "calculator_new": 1341600},
+    {"id": "C20", "resident": true, "age_band": "below_60", "taxable_income": 10000000, "calculator_old": 3217500, "calculator_new": 3077360},
+    {"id": "C21", "resident": true, "age_band": "below_60", "taxable_income": 10000010, "calculator_old": 3363753, "calculator_new": 3217243, "divergence": "surcharge marginal relief and section 288B"},
+    {"id": "C22", "resident": true, "age_band": "below_60", "taxable_income": 20000000, "calculator_old": 6951750, "calculator_new": 6805240},
+    {"id": "C23", "resident": true, "age_band": "below_60", "taxable_income": 20000010, "calculator_old": 7556253, "calculator_new": 7397003, "divergence": "surcharge marginal relief and section 288B"},
+    {"id": "C24", "resident": true, "age_band": "below_60", "taxable_income": 50000000, "calculator_old": 19256250, "calculator_new": 19097000},
+    {"id": "C25", "resident": true, "age_band": "below_60", "taxable_income": 50000010, "calculator_old": 21104854, "calculator_new": 19097003, "divergence": "old-regime surcharge marginal relief and section 288B"},
+    {"id": "C26", "resident": true, "age_band": "senior_60_79", "taxable_income": 300000, "calculator_old": 0, "calculator_new": 0},
+    {"id": "C27", "resident": true, "age_band": "senior_60_79", "taxable_income": 300010, "calculator_old": 0, "calculator_new": 0},
+    {"id": "C28", "resident": true, "age_band": "senior_60_79", "taxable_income": 500000, "calculator_old": 0, "calculator_new": 0},
+    {"id": "C29", "resident": true, "age_band": "senior_60_79", "taxable_income": 700010, "calculator_old": 52002, "calculator_new": 20801, "divergence": "section 288B and section 87A marginal relief"},
+    {"id": "C30", "resident": true, "age_band": "senior_60_79", "taxable_income": 1000000, "calculator_old": 114400, "calculator_new": 52000},
+    {"id": "C31", "resident": false, "age_band": "below_60", "taxable_income": 475000, "calculator_old": 11700, "calculator_new": 9100},
+    {"id": "C32", "resident": false, "age_band": "below_60", "taxable_income": 500000, "calculator_old": 13000, "calculator_new": 10400},
+    {"id": "C33", "resident": false, "age_band": "below_60", "taxable_income": 700000, "calculator_old": 54600, "calculator_new": 20800}
+  ]
+}

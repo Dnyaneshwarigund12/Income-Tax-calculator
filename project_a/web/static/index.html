@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salaried Income Tax Calculator</title>
+  <style>
+    :root {
+      --ink: #1c1915;
+      --muted: #5e584e;
+      --paper: #f6f1e7;
+      --card: #fffdf8;
+      --line: #e2d8c8;
+      --accent: #0f6b5c;
+      --warn-soft: #f8ead7;
+      --stop-soft: #f8e4e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Segoe UI", sans-serif;
+    }
+    main {
+      width: min(980px, calc(100% - 32px));
+      margin: 32px auto 64px;
+    }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    p.lead { color: var(--muted); margin: 0 0 24px; max-width: 42rem; }
+    .panel, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 8px; }
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      font: inherit;
+      background: white;
+    }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font: inherit;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+    }
+    .hint { color: var(--muted); font-size: 0.92rem; }
+    #result { margin-top: 20px; display: none; }
+    .status { font-weight: 700; margin-bottom: 8px; }
+    .ask { background: var(--warn-soft); }
+    .refuse { background: var(--stop-soft); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .amount { font-size: 1.8rem; margin: 8px 0; }
+    .winner { outline: 2px solid var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    details { margin-top: 16px; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Salaried Income Tax Calculator</h1>
+    <p class="lead">Enter your salary details in plain language. You will see tax under the old and new regimes, and which one is lower.</p>
+
+    <section class="panel">
+      <label for="text">Salary details</label>
+      <textarea id="text" placeholder="Age 32, resident, salary 12 lakh, no rent, no deductions."></textarea>
+      <div class="row">
+        <button id="go" type="button">Calculate tax</button>
+      </div>
+    </section>
+
+    <section id="result" class="panel"></section>
+  </main>
+  <script>
+    const text = document.getElementById("text");
+    const result = document.getElementById("result");
+    const go = document.getElementById("go");
+
+    go.addEventListener("click", submit);
+    text.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) submit();
+    });
+
+    async function submit() {
+      const value = text.value.trim();
+      if (!value) {
+        showMessage("Enter your salary details first.");
+        return;
+      }
+      go.disabled = true;
+      go.textContent = "Calculating...";
+      result.style.display = "none";
+      try {
+        const response = await fetch("/api/parse", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: value, use_llm: false }),
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          showMessage(data.error || "The request failed.");
+          return;
+        }
+        render(data);
+      } catch (error) {
+        showMessage("The calculator is not running. Start it and try again.");
+      } finally {
+        go.disabled = false;
+        go.textContent = "Calculate tax";
+      }
+    }
+
+    function showMessage(message) {
+      result.style.display = "block";
+      result.className = "panel refuse";
+      result.innerHTML = `<div class="status">Could not continue</div><p>${escapeHtml(message)}</p>`;
+    }
+
+    function render(data) {
+      result.style.display = "block";
+      if (data.action === "clarify") {
+        result.className = "panel ask";
+        result.innerHTML = `
+          <div class="status">One detail is still needed</div>
+          <p>${escapeHtml(data.question || data.reason)}</p>
+          <label for="follow">Your answer</label>
+          <textarea id="follow" placeholder="Add the missing detail, then calculate again."></textarea>
+          <div class="row"><button type="button" id="again">Continue</button></div>`;
+        document.getElementById("again").onclick = () => {
+          const extra = document.getElementById("follow").value.trim();
+          if (extra) text.value = `${text.value.trim()} ${extra}`;
+          submit();
+        };
+        return;
+      }
+      if (data.action === "refuse") {
+        result.className = "panel refuse";
+        result.innerHTML = `<div class="status">This calculator covers salary income only</div><p>${escapeHtml(data.reason)}</p>`;
+        return;
+      }
+      const tax = data.tax;
+      result.className = "panel";
+      result.innerHTML = `
+        <div class="status">${escapeHtml(tax.recommendation_reason)}</div>
+        <p class="hint">You save ${rupee(tax.savings_if_recommended)} by choosing the ${escapeHtml(tax.recommended_regime)} regime.</p>
+        <div class="grid">
+          ${regimeCard("Old regime", tax.old, tax.recommended_regime === "old")}
+          ${regimeCard("New regime", tax.new, tax.recommended_regime === "new")}
+        </div>
+        <details>
+          <summary>How this tax was calculated</summary>
+          ${auditTable("Old regime", tax.old.audit)}
+          ${auditTable("New regime", tax.new.audit)}
+        </details>`;
+    }
+
+    function regimeCard(title, regime, winner) {
+      return `<article class="card ${winner ? "winner" : ""}">
+        <div>${title}${winner ? " · lower tax" : ""}</div>
+        <div class="amount">${rupee(regime.total_tax)}</div>
+        <div class="hint">Taxable income ${rupee(regime.total_income)}</div>
+        <div class="hint">Tax before rebate ${rupee(regime.slab_tax)} · rebate ${rupee(regime.rebate_87a)} · cess ${rupee(regime.cess)}</div>
+      </article>`;
+    }
+
+    function auditTable(title, rows) {
+      const body = rows.map((row) => `<tr><td>${escapeHtml(row.clause)}</td><td>${escapeHtml(row.description)}</td><td>${rupee(row.amount)}</td></tr>`).join("");
+      return `<h3>${title}</h3><table><thead><tr><th>Section</th><th>Step</th><th>Amount</th></tr></thead><tbody>${body}</tbody></table>`;
+    }
+
+    function rupee(value) {
+      return "Rs " + Number(value).toLocaleString("en-IN");
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+  </script>
+</body>
+</html>

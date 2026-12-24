@@ -1,0 +1,471 @@
+{
+  "input": "D:\\FireAI\\project_b\\data\\export.csv",
+  "profile": {
+    "rows": 102857,
+    "columns": [
+      "Unique Key",
+      "Created Date",
+      "Closed Date",
+      "Agency",
+      "Agency Name",
+      "Problem (formerly Complaint Type)",
+      "Problem Detail (formerly Descriptor)",
+      "Additional Details",
+      "Location Type",
+      "Incident Zip",
+      "Incident Address",
+      "Street Name",
+      "Cross Street 1",
+      "Cross Street 2",
+      "Intersection Street 1",
+      "Intersection Street 2",
+      "Address Type",
+      "City",
+      "Landmark",
+      "Facility Type",
+      "Status",
+      "Due Date",
+      "Resolution Description",
+      "Resolution Action Updated Date",
+      "Community Board",
+      "Council District",
+      "Police Precinct",
+      "BBL",
+      "Borough",
+      "X Coordinate (State Plane)",
+      "Y Coordinate (State Plane)",
+      "Open Data Channel Type",
+      "Park Facility Name",
+      "Park Borough",
+      "Vehicle Type",
+      "Taxi Company Borough",
+      "Taxi Pick Up Location",
+      "Bridge Highway Name",
+      "Bridge Highway Direction",
+      "Road Ramp",
+      "Bridge Highway Segment",
+      "Latitude",
+      "Longitude",
+      "Location"
+    ],
+    "null_counts": {
+      "closed_date": 31371,
+      "latitude": 1504,
+      "longitude": 1504,
+      "resolution_description": 12374,
+      "incident_zip": 908,
+      "created_date": 5,
+      "agency": 5,
+      "complaint_type": 5,
+      "descriptor": 5,
+      "status": 5,
+      "borough": 5
+    },
+    "agency_counts": {
+      "DOT": 6497,
+      "NYPD": 40605,
+      "HPD": 32084,
+      "DEP": 5445,
+      "DHS": 2558,
+      "DSNY": 7043,
+      "TLC": 1101,
+      "DOHMH": 2213,
+      "OOS": 135,
+      "DPR": 1771,
+      "DCWP": 708,
+      "DOB": 2524,
+      "EDC": 166,
+      "OTI": 2,
+      "(blank)": 5
+    },
+    "duplicate_unique_keys": 0,
+    "duplicate_unique_key_examples": [],
+    "closed_before_created": 79,
+    "closed_before_created_examples": [
+      "71560577",
+      "71570313",
+      "71550358",
+      "71550356",
+      "71550332"
+    ],
+    "zip_borough_mismatch": 7,
+    "zip_borough_mismatch_examples": [
+      "71555480",
+      "71527618",
+      "71495146",
+      "71486137",
+      "71479360"
+    ],
+    "coordinates_unparsed_or_missing": 1504,
+    "coordinates_unparsed_or_missing_examples": [
+      "71564216",
+      "71565565",
+      "71568353",
+      "71569482",
+      "71565576"
+    ],
+    "coordinates_outside_nyc": 0,
+    "coordinates_look_swapped": 0,
+    "phone_pattern_rows": 3115,
+    "phone_pattern_examples": [
+      "71560577",
+      "71570313",
+      "71568952",
+      "71567476",
+      "71561962"
+    ],
+    "email_pattern_rows": 12,
+    "email_pattern_examples": [
+      "71559132",
+      "71515535",
+      "71499327",
+      "71504028",
+      "71504036"
+    ],
+    "name_pattern_rows": 0,
+    "null_by_agency": {
+      "DOT": {
+        "rows": 6497,
+        "missing_descriptor": 0,
+        "missing_zip": 332
+      },
+      "NYPD": {
+        "rows": 40605,
+        "missing_descriptor": 0,
+        "missing_zip": 180
+      },
+      "HPD": {
+        "rows": 32084,
+        "missing_descriptor": 0,
+        "missing_zip": 0
+      },
+      "DEP": {
+        "rows": 5445,
+        "missing_descriptor": 0,
+        "missing_zip": 12
+      },
+      "DHS": {
+        "rows": 2558,
+        "missing_descriptor": 0,
+        "missing_zip": 249
+      },
+      "DSNY": {
+        "rows": 7043,
+        "missing_descriptor": 0,
+        "missing_zip": 49
+      },
+      "TLC": {
+        "rows": 1101,
+        "missing_descriptor": 0,
+        "missing_zip": 47
+      },
+      "DOHMH": {
+        "rows": 2213,
+        "missing_descriptor": 0,
+        "missing_zip": 9
+      },
+      "OOS": {
+        "rows": 135,
+        "missing_descriptor": 0,
+        "missing_zip": 0
+      },
+      "DPR": {
+        "rows": 1771,
+        "missing_descriptor": 0,
+        "missing_zip": 7
+      },
+      "DCWP": {
+        "rows": 708,
+        "missing_descriptor": 0,
+        "missing_zip": 0
+      },
+      "DOB": {
+        "rows": 2524,
+        "missing_descriptor": 0,
+        "missing_zip": 18
+      },
+      "EDC": {
+        "rows": 166,
+        "missing_descriptor": 0,
+        "missing_zip": 0
+      },
+      "OTI": {
+        "rows": 2,
+        "missing_descriptor": 0,
+        "missing_zip": 0
+      },
+      "(blank)": {
+        "rows": 5,
+        "missing_descriptor": 5,
+        "missing_zip": 5
+      }
+    },
+    "complaint_descriptor_pairs": 743,
+    "created_date_formats": {
+      "%m/%d/%Y %I:%M:%S %p": 102852,
+      "missing": 5
+    },
+    "dataset_note": "The assignment asked for calendar year 2023. This run uses the user-supplied December 2026 extract.",
+    "notes": [
+      "Phone-pattern counts can include ticket-like numbers. They are a screening count, not confirmed personal data.",
+      "ZIP 10463 is treated as valid for both Bronx and Manhattan."
+    ]
+  },
+  "clean_rows": 100870,
+  "sample_rows": 800,
+  "reference_rows": 100070,
+  "holdout_rows": 400,
+  "throughput_rows_per_sec": {
+    "rules": 9847.9,
+    "stats": 11511.4
+  },
+  "cost_per_million_rows_usd": {
+    "rules": 0,
+    "stats": 0,
+    "llm": 18.7312
+  },
+  "detector_table": [
+    {
+      "problem": "a",
+      "name": "Renamed or dropped column",
+      "rules_detection": 1.0,
+      "stats_detection": 1.0,
+      "llm_detection": 1.0,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 0.0,
+      "llm_false_alarm_rate": 1.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "rules",
+      "llm_status": "ran"
+    },
+    {
+      "problem": "b",
+      "name": "Column type change",
+      "rules_detection": 1.0,
+      "stats_detection": 1.0,
+      "llm_detection": 1.0,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 0.0,
+      "llm_false_alarm_rate": 0.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "rules",
+      "llm_status": "ran"
+    },
+    {
+      "problem": "c",
+      "name": "Date format switch",
+      "rules_detection": 1.0,
+      "stats_detection": 1.0,
+      "llm_detection": 1.0,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 0.0,
+      "llm_false_alarm_rate": 0.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "rules",
+      "llm_status": "ran"
+    },
+    {
+      "problem": "d",
+      "name": "Latitude and longitude swapped",
+      "rules_detection": 1.0,
+      "stats_detection": 1.0,
+      "llm_detection": 1.0,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 0.0,
+      "llm_false_alarm_rate": 0.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "rules",
+      "llm_status": "ran"
+    },
+    {
+      "problem": "e",
+      "name": "Exact duplicates",
+      "rules_detection": 1.0,
+      "stats_detection": 1.0,
+      "llm_detection": 0.0,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 0.0,
+      "llm_false_alarm_rate": 0.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "rules",
+      "llm_status": "ran"
+    },
+    {
+      "problem": "f",
+      "name": "Near-duplicates",
+      "rules_detection": 0.0,
+      "stats_detection": 1.0,
+      "llm_detection": 0.0,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 0.022,
+      "llm_false_alarm_rate": 0.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "stats",
+      "llm_status": "ran"
+    },
+    {
+      "problem": "g",
+      "name": "Null spike in one agency",
+      "rules_detection": 0.0,
+      "stats_detection": 1.0,
+      "llm_detection": 0.0,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 0.0,
+      "llm_false_alarm_rate": 0.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "stats",
+      "llm_status": "ran"
+    },
+    {
+      "problem": "h",
+      "name": "Closed date earlier than created date",
+      "rules_detection": 1.0,
+      "stats_detection": 1.0,
+      "llm_detection": 1.0,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 0.0,
+      "llm_false_alarm_rate": 0.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "rules",
+      "llm_status": "ran"
+    },
+    {
+      "problem": "i",
+      "name": "ZIP inconsistent with borough",
+      "rules_detection": 1.0,
+      "stats_detection": 1.0,
+      "llm_detection": 1.0,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 0.0,
+      "llm_false_alarm_rate": 0.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "rules",
+      "llm_status": "ran"
+    },
+    {
+      "problem": "j",
+      "name": "Complaint type inconsistent with descriptor",
+      "rules_detection": 1.0,
+      "stats_detection": 0.938,
+      "llm_detection": 0.75,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 1.0,
+      "llm_false_alarm_rate": 0.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "rules",
+      "llm_status": "ran"
+    },
+    {
+      "problem": "k",
+      "name": "Resolution contradicts status",
+      "rules_detection": 1.0,
+      "stats_detection": 1.0,
+      "llm_detection": 1.0,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 0.0,
+      "llm_false_alarm_rate": 0.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "rules",
+      "llm_status": "ran"
+    },
+    {
+      "problem": "l",
+      "name": "Personal data in free text",
+      "rules_detection": 1.0,
+      "stats_detection": 1.0,
+      "llm_detection": 1.0,
+      "rules_false_alarm_rate": 0.0,
+      "stats_false_alarm_rate": 0.0,
+      "llm_false_alarm_rate": 0.0,
+      "rules_cost_per_million_usd": 0,
+      "stats_cost_per_million_usd": 0,
+      "llm_cost_per_million_usd": "sampled",
+      "explanation": "yes",
+      "winner": "rules",
+      "llm_status": "ran"
+    }
+  ],
+  "hybrid": {
+    "caught": {
+      "a": true,
+      "b": true,
+      "c": true,
+      "d": true,
+      "e": true,
+      "f": true,
+      "g": true,
+      "h": true,
+      "i": true,
+      "j": true,
+      "k": true,
+      "l": true
+    },
+    "clean_alerts": [
+      {
+        "problem": "f",
+        "detector": "stats",
+        "batch": false,
+        "row_ids": [
+          "71560318",
+          "71562541",
+          "71563309",
+          "71563627",
+          "71565964",
+          "71566267",
+          "71567210",
+          "71567520",
+          "71567581"
+        ],
+        "row_count": 9,
+        "evidence": "same agency, complaint, ZIP, address and a close timestamp with a similar descriptor"
+      }
+    ],
+    "seconds": 0.1883,
+    "llm_calls": 0,
+    "cost_usd": 0
+  },
+  "llm_sample": {
+    "status": "ran",
+    "calls": 24,
+    "tokens": 35964,
+    "seconds": 95.81,
+    "free_tier_usd": 0
+  },
+  "bars": {
+    "detection_min": 0.8,
+    "false_alarm_max": 0.05
+  }
+}

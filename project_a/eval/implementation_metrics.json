@@ -1,0 +1,679 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "hand_coded": {
+    "status": "ran",
+    "structured_cases": 489,
+    "structured_oracle": "hand_coded_engine_after_golden_and_calculator_calibration",
+    "independent_checks": "golden cases and official-calculator readings",
+    "rupee_exact_mismatches": 0,
+    "language_cases": 50,
+    "language_action_mismatches": 0,
+    "language_tax_mismatches": 0,
+    "tax_returned_on_non_compute": 0,
+    "calculator_cases": 33,
+    "calculator_divergences": 8,
+    "latency_ms_p50": 0.089,
+    "latency_ms_p95": 0.197,
+    "deterministic_repeats": 10,
+    "deterministic": true,
+    "cost_per_1000_usd": 0,
+    "audit_rows_missing": 0,
+    "audit": "yes"
+  },
+  "llm_query": {
+    "status": "ran",
+    "sample_cases": [
+      {
+        "id": "Q01",
+        "expected_old": 0,
+        "expected_new": 0,
+        "got_old": 0,
+        "got_new": 0,
+        "matched": true
+      },
+      {
+        "id": "Q02",
+        "expected_old": 13000,
+        "expected_new": 0,
+        "got_old": 0,
+        "got_new": 0,
+        "matched": false
+      },
+      {
+        "id": "Q03",
+        "expected_old": 59800,
+        "expected_new": 0,
+        "got_old": 33800,
+        "got_new": 0,
+        "matched": false
+      },
+      {
+        "id": "Q04",
+        "expected_old": 61880,
+        "expected_new": 10400,
+        "got_old": 34320,
+        "got_new": 0,
+        "matched": false
+      },
+      {
+        "id": "Q05",
+        "expected_old": 40870,
+        "expected_new": 27560,
+        "got_old": 21320,
+        "got_new": 0,
+        "matched": false
+      },
+      {
+        "id": "Q06",
+        "expected_old": 106600,
+        "expected_new": 71500,
+        "got_old": 105600,
+        "got_new": 46800,
+        "matched": false
+      },
+      {
+        "id": "Q07",
+        "expected_old": 145080,
+        "expected_new": 71500,
+        "got_old": 105040,
+        "got_new": 45240,
+        "matched": false
+      },
+      {
+        "id": "Q08",
+        "expected_old": 106600,
+        "expected_new": 71500,
+        "got_old": 77220,
+        "got_new": 54600,
+        "matched": false
+      },
+      {
+        "id": "Q09",
+        "expected_old": 13000,
+        "expected_new": 9100,
+        "got_old": 10400,
+        "got_new": 11440,
+        "matched": false
+      },
+      {
+        "id": "Q10",
+        "expected_old": 1391010,
+        "expected_new": 1237610,
+        "got_old": 1690040,
+        "got_new": 1493400,
+        "matched": false
+      },
+      {
+        "id": "Q11",
+        "expected_old": 0,
+        "expected_new": 0,
+        "got_old": 0,
+        "got_new": 0,
+        "matched": true
+      },
+      {
+        "id": "Q12",
+        "expected_old": 187200,
+        "expected_new": 83200,
+        "got_old": 191050,
+        "got_new": 119600,
+        "matched": false
+      },
+      {
+        "id": "Y01",
+        "expected_old": 187200,
+        "expected_new": 0,
+        "got_old": 196880,
+        "got_new": 93600,
+        "matched": false
+      },
+      {
+        "id": "Y02",
+        "expected_old": 190320,
+        "expected_new": 10400,
+        "got_old": 196880,
+        "got_new": 83200,
+        "matched": false
+      },
+      {
+        "id": "Y03",
+        "expected_old": 0,
+        "expected_new": 0,
+        "got_old": 0,
+        "got_new": 0,
+        "matched": true
+      },
+      {
+        "id": "Y04",
+        "expected_old": 13000,
+        "expected_new": 0,
+        "got_old": 0,
+        "got_new": 0,
+        "matched": false
+      },
+      {
+        "id": "Y05",
+        "expected_old": 59800,
+        "expected_new": 0,
+        "got_old": 0,
+        "got_new": 0,
+        "matched": false
+      },
+      {
+        "id": "Y06",
+        "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+        "matched": false
+      }
+    ],
+    "fy2024_25": {
+      "cases": 12,
+      "rupee_exact_matches": 2,
+      "mismatches": 10,
+      "errors": 0,
+      "silent_failures": 10,
+      "rows": [
+        {
+          "id": "Q01",
+          "expected_old": 0,
+          "expected_new": 0,
+          "got_old": 0,
+          "got_new": 0,
+          "matched": true
+        },
+        {
+          "id": "Q02",
+          "expected_old": 13000,
+          "expected_new": 0,
+          "got_old": 0,
+          "got_new": 0,
+          "matched": false
+        },
+        {
+          "id": "Q03",
+          "expected_old": 59800,
+          "expected_new": 0,
+          "got_old": 33800,
+          "got_new": 0,
+          "matched": false
+        },
+        {
+          "id": "Q04",
+          "expected_old": 61880,
+          "expected_new": 10400,
+          "got_old": 34320,
+          "got_new": 0,
+          "matched": false
+        },
+        {
+          "id": "Q05",
+          "expected_old": 40870,
+          "expected_new": 27560,
+          "got_old": 21320,
+          "got_new": 0,
+          "matched": false
+        },
+        {
+          "id": "Q06",
+          "expected_old": 106600,
+          "expected_new": 71500,
+          "got_old": 105600,
+          "got_new": 46800,
+          "matched": false
+        },
+        {
+          "id": "Q07",
+          "expected_old": 145080,
+          "expected_new": 71500,
+          "got_old": 105040,
+          "got_new": 45240,
+          "matched": false
+        },
+        {
+          "id": "Q08",
+          "expected_old": 106600,
+          "expected_new": 71500,
+          "got_old": 77220,
+          "got_new": 54600,
+          "matched": false
+        },
+        {
+          "id": "Q09",
+          "expected_old": 13000,
+          "expected_new": 9100,
+          "got_old": 10400,
+          "got_new": 11440,
+          "matched": false
+        },
+        {
+          "id": "Q10",
+          "expected_old": 1391010,
+          "expected_new": 1237610,
+          "got_old": 1690040,
+          "got_new": 1493400,
+          "matched": false
+        },
+        {
+          "id": "Q11",
+          "expected_old": 0,
+          "expected_new": 0,
+          "got_old": 0,
+          "got_new": 0,
+          "matched": true
+        },
+        {
+          "id": "Q12",
+          "expected_old": 187200,
+          "expected_new": 83200,
+          "got_old": 191050,
+          "got_new": 119600,
+          "matched": false
+        }
+      ]
+    },
+    "fy2025_26": {
+      "cases": 6,
+      "rupee_exact_matches": 1,
+      "mismatches": 4,
+      "errors": 1,
+      "silent_failures": 4,
+      "rows": [
+        {
+          "id": "Y01",
+          "expected_old": 187200,
+          "expected_new": 0,
+          "got_old": 196880,
+          "got_new": 93600,
+          "matched": false
+        },
+        {
+          "id": "Y02",
+          "expected_old": 190320,
+          "expected_new": 10400,
+          "got_old": 196880,
+          "got_new": 83200,
+          "matched": false
+        },
+        {
+          "id": "Y03",
+          "expected_old": 0,
+          "expected_new": 0,
+          "got_old": 0,
+          "got_new": 0,
+          "matched": true
+        },
+        {
+          "id": "Y04",
+          "expected_old": 13000,
+          "expected_new": 0,
+          "got_old": 0,
+          "got_new": 0,
+          "matched": false
+        },
+        {
+          "id": "Y05",
+          "expected_old": 59800,
+          "expected_new": 0,
+          "got_old": 0,
+          "got_new": 0,
+          "matched": false
+        },
+        {
+          "id": "Y06",
+          "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+          "matched": false
+        }
+      ]
+    },
+    "deterministic_repeats": 10,
+    "deterministic": false,
+    "repeat_answers": [
+      [
+        "error",
+        "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+        null
+      ],
+      [
+        "error",
+        "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+        null
+      ],
+      [
+        "error",
+        "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+        null
+      ],
+      [
+        "error",
+        "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+        null
+      ],
+      [
+        "error",
+        "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+        null
+      ],
+      [
+        "error",
+        "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+        null
+      ],
+      [
+        33800,
+        0,
+        "new"
+      ],
+      [
+        "error",
+        "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+        null
+      ],
+      [
+        "error",
+        "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+        null
+      ],
+      [
+        "error",
+        "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+        null
+      ]
+    ],
+    "latency_ms_p50": 1456.98,
+    "tokens": 11597,
+    "calls": 28,
+    "free_tier_cost_per_1000_usd": 0,
+    "paid_estimate_cost_per_1000_usd": 0.0644,
+    "audit": "no"
+  },
+  "llm_compile": {
+    "status": "ran",
+    "fy2024_25": {
+      "status": "ran",
+      "runnable": false,
+      "review_differences": [
+        "rebate",
+        "new_slabs",
+        "old_slabs",
+        "caps"
+      ],
+      "cases": 12,
+      "rupee_exact_matches": 0,
+      "mismatches": 0,
+      "errors": 12,
+      "silent_failures": 0,
+      "rows": [
+        {
+          "id": "Q01",
+          "error": "'section_80c'",
+          "matched": false
+        },
+        {
+          "id": "Q02",
+          "error": "'section_80c'",
+          "matched": false
+        },
+        {
+          "id": "Q03",
+          "error": "'section_80c'",
+          "matched": false
+        },
+        {
+          "id": "Q04",
+          "error": "'section_80c'",
+          "matched": false
+        },
+        {
+          "id": "Q05",
+          "error": "'metro_cities'",
+          "matched": false
+        },
+        {
+          "id": "Q06",
+          "error": "'section_80c'",
+          "matched": false
+        },
+        {
+          "id": "Q07",
+          "error": "'section_80c'",
+          "matched": false
+        },
+        {
+          "id": "Q08",
+          "error": "'home_loan_interest_purchase'",
+          "matched": false
+        },
+        {
+          "id": "Q09",
+          "error": "'section_80c'",
+          "matched": false
+        },
+        {
+          "id": "Q10",
+          "error": "'section_80c'",
+          "matched": false
+        },
+        {
+          "id": "Q11",
+          "error": "'section_80c'",
+          "matched": false
+        },
+        {
+          "id": "Q12",
+          "error": "'section_80c'",
+          "matched": false
+        }
+      ],
+      "latency_ms": 6132.21,
+      "tokens": 2037,
+      "calls": 1,
+      "review_note": "The compiled pack used min/max slab rows and different age-band names, so the engine could not run it without a rewrite."
+    },
+    "fy2025_26": {
+      "status": "ran",
+      "runnable": false,
+      "review_differences": [
+        "standard_deduction",
+        "rebate",
+        "new_slabs",
+        "old_slabs",
+        "caps"
+      ],
+      "cases": 6,
+      "rupee_exact_matches": 0,
+      "mismatches": 0,
+      "errors": 6,
+      "silent_failures": 0,
+      "rows": [
+        {
+          "id": "Y01",
+          "error": "'old'",
+          "matched": false
+        },
+        {
+          "id": "Y02",
+          "error": "'old'",
+          "matched": false
+        },
+        {
+          "id": "Y03",
+          "error": "'old'",
+          "matched": false
+        },
+        {
+          "id": "Y04",
+          "error": "'old'",
+          "matched": false
+        },
+        {
+          "id": "Y05",
+          "error": "'old'",
+          "matched": false
+        },
+        {
+          "id": "Y06",
+          "error": "'old'",
+          "matched": false
+        }
+      ],
+      "latency_ms": 2959.11,
+      "tokens": 1470,
+      "calls": 1,
+      "change_seconds": 3.96,
+      "change": "Recompiled the FY 2025-26 rule text and ran the reviewed pack without an LLM.",
+      "review_note": "Compiled keys do not match the engine pack: standard_deduction and rebate use old_regime/new_regime, and the slab rows are not the engine shape."
+    },
+    "compile_seconds_fy2024": 1.34,
+    "audit": "yes, after the compiled pack is accepted",
+    "cost_note": "One compile call per year. Later requests cost $0."
+  },
+  "fy2025_26": {
+    "hand_coded": {
+      "change": "Added project_a/rules/fy2025_26.yaml. compute.py stayed the same.",
+      "seconds": 0.0092,
+      "cases": [
+        {
+          "id": "Y01",
+          "old_total_tax": 187200,
+          "new_total_tax": 0
+        },
+        {
+          "id": "Y02",
+          "old_total_tax": 190320,
+          "new_total_tax": 10400
+        },
+        {
+          "id": "Y03",
+          "old_total_tax": 0,
+          "new_total_tax": 0
+        },
+        {
+          "id": "Y04",
+          "old_total_tax": 13000,
+          "new_total_tax": 0
+        },
+        {
+          "id": "Y05",
+          "old_total_tax": 59800,
+          "new_total_tax": 0
+        },
+        {
+          "id": "Y06",
+          "old_total_tax": 288600,
+          "new_total_tax": 113100
+        }
+      ],
+      "fy2024_new_tax_at_1275000": 83200,
+      "fy2025_new_tax_at_1275000": 0,
+      "broke": 0,
+      "silent_failures": 0
+    },
+    "llm_query": {
+      "cases": 6,
+      "rupee_exact_matches": 1,
+      "mismatches": 4,
+      "errors": 1,
+      "silent_failures": 4,
+      "rows": [
+        {
+          "id": "Y01",
+          "expected_old": 187200,
+          "expected_new": 0,
+          "got_old": 196880,
+          "got_new": 93600,
+          "matched": false
+        },
+        {
+          "id": "Y02",
+          "expected_old": 190320,
+          "expected_new": 10400,
+          "got_old": 196880,
+          "got_new": 83200,
+          "matched": false
+        },
+        {
+          "id": "Y03",
+          "expected_old": 0,
+          "expected_new": 0,
+          "got_old": 0,
+          "got_new": 0,
+          "matched": true
+        },
+        {
+          "id": "Y04",
+          "expected_old": 13000,
+          "expected_new": 0,
+          "got_old": 0,
+          "got_new": 0,
+          "matched": false
+        },
+        {
+          "id": "Y05",
+          "expected_old": 59800,
+          "expected_new": 0,
+          "got_old": 0,
+          "got_new": 0,
+          "matched": false
+        },
+        {
+          "id": "Y06",
+          "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+          "matched": false
+        }
+      ]
+    },
+    "llm_compile": {
+      "status": "ran",
+      "runnable": false,
+      "review_differences": [
+        "standard_deduction",
+        "rebate",
+        "new_slabs",
+        "old_slabs",
+        "caps"
+      ],
+      "cases": 6,
+      "rupee_exact_matches": 0,
+      "mismatches": 0,
+      "errors": 6,
+      "silent_failures": 0,
+      "rows": [
+        {
+          "id": "Y01",
+          "error": "'old'",
+          "matched": false
+        },
+        {
+          "id": "Y02",
+          "error": "'old'",
+          "matched": false
+        },
+        {
+          "id": "Y03",
+          "error": "'old'",
+          "matched": false
+        },
+        {
+          "id": "Y04",
+          "error": "'old'",
+          "matched": false
+        },
+        {
+          "id": "Y05",
+          "error": "'old'",
+          "matched": false
+        },
+        {
+          "id": "Y06",
+          "error": "'old'",
+          "matched": false
+        }
+      ],
+      "latency_ms": 2959.11,
+      "tokens": 1470,
+      "calls": 1,
+      "change_seconds": 3.96,
+      "change": "Recompiled the FY 2025-26 rule text and ran the reviewed pack without an LLM.",
+      "review_note": "Compiled keys do not match the engine pack: standard_deduction and rebate use old_regime/new_regime, and the slab rows are not the engine shape."
+    }
+  }
+}

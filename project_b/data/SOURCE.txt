@@ -1,0 +1,8 @@
+Source file: C:\Users\Dnyaneshwari Gund\Downloads\export.csv
+Copied to: project_b/data/export.csv
+Bytes: 92386193
+SHA256: 469c57578ee45b5f2fd084892f0906c7f1bf820ccafa3e5fe9421f4ff551a5a2
+Rows: 102857
+Created-date range in this extract: 13 Dec 2026 to 23 Dec 2026
+Assignment note: the PDF asks for NYC 311 requests created in calendar year 2023. This user-supplied extract is the December 2026 file and is the dataset used for Project B in this repo.
+Columns use the current NYC 311 names, including "Problem (formerly Complaint Type)" and "Problem Detail (formerly Descriptor)".

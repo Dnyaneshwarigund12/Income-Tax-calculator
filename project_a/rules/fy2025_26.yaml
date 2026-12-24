@@ -1,0 +1,82 @@
+tax_year: "2025-26"
+assessment_year: "2026-27"
+source_note: "Finance Act 2025 new-regime slabs and section 87A for AY 2026-27. Official AY 2026-27 help pages keep standard deduction at 50,000 old and 75,000 new. Old regime, cess, HRA and Chapter VI-A caps are unchanged for this scope."
+
+standard_deduction:
+  old: 50000
+  new: 75000
+
+hra:
+  metro_cities:
+    - delhi
+    - new delhi
+    - mumbai
+    - bombay
+    - kolkata
+    - calcutta
+    - chennai
+    - madras
+  metro_rate: 0.50
+  non_metro_rate: 0.40
+  rent_salary_fraction: 0.10
+
+caps:
+  section_80c: 150000
+  section_80ccd_1b: 50000
+  section_80d_self: 25000
+  section_80d_self_senior: 50000
+  section_80d_parents: 25000
+  section_80d_parents_senior: 50000
+  section_80d_preventive: 5000
+  home_loan_interest_purchase: 200000
+  home_loan_interest_repair: 30000
+
+cess_rate: 0.04
+
+rebate:
+  old:
+    residents_only: true
+    income_limit: 500000
+    max_rebate: 12500
+    marginal_relief: false
+  new:
+    residents_only: true
+    income_limit: 1200000
+    max_rebate: 60000
+    marginal_relief: true
+
+old_slabs:
+  below_60:
+    - {upto: 250000, rate: 0.00}
+    - {upto: 500000, rate: 0.05}
+    - {upto: 1000000, rate: 0.20}
+    - {upto: null, rate: 0.30}
+  senior_60_to_79:
+    - {upto: 300000, rate: 0.00}
+    - {upto: 500000, rate: 0.05}
+    - {upto: 1000000, rate: 0.20}
+    - {upto: null, rate: 0.30}
+  super_senior_80:
+    - {upto: 500000, rate: 0.00}
+    - {upto: 1000000, rate: 0.20}
+    - {upto: null, rate: 0.30}
+
+new_slabs:
+  - {upto: 400000, rate: 0.00}
+  - {upto: 800000, rate: 0.05}
+  - {upto: 1200000, rate: 0.10}
+  - {upto: 1600000, rate: 0.15}
+  - {upto: 2000000, rate: 0.20}
+  - {upto: 2400000, rate: 0.25}
+  - {upto: null, rate: 0.30}
+
+surcharge:
+  old:
+    - {above: 5000000, upto: 10000000, rate: 0.10}
+    - {above: 10000000, upto: 20000000, rate: 0.15}
+    - {above: 20000000, upto: 50000000, rate: 0.25}
+    - {above: 50000000, upto: null, rate: 0.37}
+  new:
+    - {above: 5000000, upto: 10000000, rate: 0.10}
+    - {above: 10000000, upto: 20000000, rate: 0.15}
+    - {above: 20000000, upto: null, rate: 0.25}

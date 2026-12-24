@@ -1,0 +1,9 @@
+FY 2025-26 salaried tax rules used by Project A.
+
+Old regime slabs, standard deduction, HRA, 80C, 80CCD(1B), 80D, home-loan interest, old-regime 87A, surcharge and cess are the same as FY 2024-25.
+
+New regime slabs: nil to 400000; 5% to 800000; 10% to 1200000; 15% to 1600000; 20% to 2000000; 25% to 2400000; 30% above.
+New regime standard deduction remains 75000.
+New regime 87A, resident only: if total income is at most 1200000, rebate is the tax or 60000, whichever is lower. If income exceeds 1200000 and tax exceeds income minus 1200000, reduce tax to that excess.
+New regime surcharge stays capped at 25%.
+Round total income and tax payable to the nearest 10 rupees.
